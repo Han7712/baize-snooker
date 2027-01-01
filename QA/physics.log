@@ -1,0 +1,57 @@
+Cloth
+  ok  rolling distance at 1 m/s on a long bed is v^2/2ug   4.01 m
+  ok  measured roll matches   1.0033 vs 1.0033 m
+  ok  stun becomes 5/7 rolling speed   1.42857
+Cue
+  ok  off-centre blow loses speed to spin   0.635
+  ok  right side squirts left, then swerves right   min -1.7 mm, after .83 s 23.8 mm
+  ok  swerve is mirror symmetric
+Ball to ball
+  ok  follow / stun / draw order   0.69 / 0.000 / -1.70 m
+  ok  cut angle equals geometry apart from throw   throw 0.29 to 3.11 deg, always thicker
+  ok  touching chain passes the blow on   4.51 m/s
+  ok  right side throws the object ball left, mirrored   -0.092 m/s
+Cushions
+  ok  square rebound   1 m/s 0.917, 3 m/s 0.839, 5 m/s 0.754
+  ok  full power runs 3.2 to 5.5 table lengths   3.46
+  ok  running side widens, check side narrows   33.3 / 36.3 / 48.2 deg from 34.4
+  ok  left and right tables behave alike
+  ok  ball along a cushion passes the middle pocket   y 1.82
+Pockets
+  ok  corner window at 1 m is match-tight   slow 3.16, hard 3.08, near the cushion 0.00 deg (V3: 5.9)
+  ok  recommended line pots at 3 deg to the cushion   1 touches
+  ok  recommended line pots at 8 deg to the cushion   1 touches
+  ok  recommended line pots at 20 deg to the cushion   0 touches
+  ok  recommended line pots at 45 deg to the cushion   0 touches
+  ok  recommended line pots at 69 deg to the cushion   0 touches
+  ok  harder shots are less forgiving
+  ok  middle pocket closes off square   square 4.28, 45 deg 1.90 deg (V3: 6.4)
+  ok  dead-centre balls drop at every speed
+  ok  near misses rattle in the jaws and stay up   43 of 121
+Whole table
+  ok  80 random break-offs stay physical
+  ok  1500 random lone shots stay physical
+  ok  same result at 30, 60, 120 fps
+  ok  one second of break-off solves quickly   0 ms
+Rules
+  ok  red scores one, colour is on   Red  +1
+  ok  black scores seven and is respotted   Black  +7
+  ok  colour instead of red is a foul, value six   Foul, pink hit first  ·  6 away
+  ok  in-off: four away, ball in hand, red stays down   Foul, in-off  ·  4 away
+  ok  colours in order end the frame on 27
+  ok  wrong colour first is a foul   Foul, green hit first  ·  4 away
+  ok  a maximum is 147   147
+  ok  147 on the table at the start
+  ok  occupied spot: next highest free spot is used
+  ok  snooker detected
+  ok  open ball is not a snooker
+  ok  an intact pack does not snooker itself   8 of 400
+  ok  Frame rack has no overlap
+  ok  LineUp rack has no overlap
+  ok  Colours rack has no overlap
+Aim report
+  ok  finds the corner pot   cut 18.4
+  ok  perfect aim reports under 1 mm error   0.00 mm, cut 18.4/18.4, throw 0.70
+  ok  thick and thin are told apart   8.5 mm thick / 8.5 mm thin
+
+47 passed, 0 failed

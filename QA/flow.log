@@ -1,0 +1,28 @@
+  ok  potting Red scores  Red  +1
+  ok  potting Black scores  Black  +7
+  ok  potting Red scores  Red  +1
+  ok  colour went back to its spot  
+  ok  V replays  
+  ok  replay leaves the frame as it was  
+  ok  a saved frame comes back  
+  ok  practice does not overwrite the full frame  
+  ok  no false free ball behind an open pack  Foul, no ball hit  ·  4 away
+  ok  leaving mid-shot is a marked retry  
+  ok  no slow motion after leaving a replay  
+  ok  drag ends with the button  
+  ok  M cannot dismiss the final score  
+  ok  in-off gives ball in hand  Foul, no ball hit, in-off  ·  4 away
+  ok  ball in hand survives leaving  
+  ok  the D view stays where it was turned  33 deg
+  ok  white can be placed in the D  0.10,-1.20
+  ok  space confirms  
+  ok  60 random angle problems all pottable  
+  ok  a missed angle waits for a choice  
+  ok  same shot is set up again  try 2
+  ok  a missed angle waits for a choice  
+  ok  same shot is set up again  try 3
+  ok  or move on to another  
+  ok  settings survive a restart  
+  ok  Esc opens the menu  
+  ok  and closes it  
+frames 1859  mean 76 fps  p95 20.0 ms  p99 32.3 ms  failures 0

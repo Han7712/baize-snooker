@@ -1,0 +1,14 @@
+.DS_Store
+# Godot and .NET caches
+Game/.godot/
+bin/
+obj/
+# Packaged app, and export settings that hold paths of one machine
+Build/
+Game/export_presets.cfg
+# Staged copy of Game/Art/Club.glb
+Tools/Art/Club.glb
+# Full-size captures; the JPEGs are kept
+Preview/*.png
+# Written by Tools/Art/club.py on every build
+Tools/Art/*.blend

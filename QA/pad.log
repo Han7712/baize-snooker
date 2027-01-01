@@ -1,0 +1,13 @@
+  ok  native trackpad reader is running  
+  ok  two fingers stay fine at any speed  slow 100 pt 1.43 deg, normal 200 pt 1.88 deg, hard flick 540 pt 2.14 deg (was 57 deg for the 200 pt swipe)
+  ok  vertical swipe only changes the height  0.05 > 0.45
+  ok  the slider scales it  0.45 deg at 25 %
+  ok  pointer is hidden while aiming  
+  ok  three fingers turn far more  600 pt brisk 53 deg, two fingers 1.9
+  ok  pointer stays hidden afterwards  
+  ok  pointer is back in the table view  
+  ok  and in the menu  
+  ok  an unseen pointer cannot press buttons  
+  ok  a tap brings the pointer back  
+  ok  and it leaves again by itself  
+frames 923  mean 60 fps  p95 23.8 ms  p99 31.5 ms  failures 0

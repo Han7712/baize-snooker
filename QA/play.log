@@ -1,0 +1,24 @@
+  ok  starts on the title  
+  ok  the break-off line reaches the reds  Red
+  ok  1 starts a frame  
+  ok  two fingers aim finely, a jerk turns no further  2.75 / 0.83 deg
+  ok  finer still when down on the shot  1.34 deg per 100 points
+  ok  three-finger sweep turns far  76 deg for 900 px
+  ok  sweep does not change the height  
+  ok  vertical swipe gets down, aim untouched  0.55 > 0.00
+  ok  holding an arrow accelerates  9.6 deg
+  ok  faces the ball on  
+  ok  E moves to another red  9 > 10
+  ok  the chosen ball is centred on screen  961.1
+  ok  Tab opens the table view  
+  ok  clicking a ball selects it  1
+  ok  clicking the cloth marks a position  
+  ok  double click walks over and gets down  
+  ok  WASD moves the tip  
+  ok  C centres it  
+  ok  aim is locked while charging  
+  ok  Esc cancels the stroke  
+  ok  release plays the shot  
+  ok  shot is judged  No pot  ·  66 cm from your mark
+  ok  R goes back one shot and marks the frame  
+frames 598  mean 59 fps  p95 23.0 ms  p99 32.4 ms  failures 0

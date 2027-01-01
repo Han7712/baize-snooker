@@ -1,0 +1,16 @@
+title orbit            peak 0.1 m/s  accel 0 m/s2  turn 1 deg/s  settled -
+title to table         peak 4.2 m/s  accel 16 m/s2  turn 50 deg/s  settled 2.03 s
+get down               peak 1.5 m/s  accel 10 m/s2  turn 20 deg/s  settled 0.80 s
+down to overview       peak 7.6 m/s  accel 25 m/s2  turn 150 deg/s  settled 1.50 s
+overview to aim        peak 8.9 m/s  accel 32 m/s2  turn 150 deg/s  settled 1.47 s
+turn 180 by key        peak 5.4 m/s  accel 30 m/s2  turn 321 deg/s  settled 1.10 s
+shot at 25%            peak 1.1 m/s  accel 3 m/s2  turn 25 deg/s  settled -
+to the next shot       peak 6.0 m/s  accel 29 m/s2  turn 91 deg/s  settled 1.27 s
+shot at 55%            peak 1.1 m/s  accel 3 m/s2  turn 27 deg/s  settled -
+to the next shot       peak 5.8 m/s  accel 36 m/s2  turn 97 deg/s  settled 1.03 s
+shot at 95%            peak 1.1 m/s  accel 4 m/s2  turn 15 deg/s  settled -
+to the next shot       peak 8.1 m/s  accel 23 m/s2  turn 152 deg/s  settled -
+  ok  no view ends up inside furniture or walls  0 of 2500
+  ok  the white stays in sight from any position  0 of 400 hidden
+  ok  camera never leaves the room or hits the lamp  0
+frames 1204  mean 64 fps  p95 22.2 ms  p99 32.7 ms  failures 0
