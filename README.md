@@ -15,7 +15,7 @@ A realistic single-player snooker game for macOS, made with Godot 4.8 and C#. Th
 
 ## 下载
 
-**[下载 Mac 应用（约 232 MB）](https://github.com/Han7712/baize-snooker/releases/latest)**，不用安装其他东西。
+**[下载 Mac 应用（约 226 MB）](https://github.com/Han7712/baize-snooker/releases/latest)**，不用安装其他东西。
 
 1. 解压，把 Baize IV 拖进「应用程序」。
 2. 双击打开。应用没有 Apple 开发者签名，第一次会被 macOS 拦下。
