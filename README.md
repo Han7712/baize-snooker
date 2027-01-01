@@ -11,6 +11,7 @@ A realistic single-player snooker game for macOS, made with Godot 4.8 and C#. Th
 | ![俯身瞄准](Preview/aim.jpg) | ![击球后的厚薄反馈](Preview/after.jpg) |
 | ![全局视角](Preview/overview.jpg) | ![设置](Preview/settings.jpg) |
 | ![袋口](Preview/pocket.jpg) | ![纪录](Preview/honours.jpg) |
+| ![皮头、铜箍和白蜡木前节](Preview/cue.jpg) | ![乌木拼接的后把](Preview/butt.jpg) |
 
 ## 下载
 
@@ -84,7 +85,8 @@ godot --path .
 - `Tools/PhysicsTest`：物理与规则的回归检查。`Tools/FrameBot`：机器人按完整规则打整局。
 - `Tools/Art`：球房模型。`club.py` 建模，`bake.py` 用路径追踪把灯光烘焙进顶点并导出，`parts.json` 是新增物件的尺寸表，`match.py` 核对库边与物理是否一致。完整重建约 7 分钟，`-- --fast` 是低采样试跑，光照结果缓存在 `light.npz`。
 - `Tools/panels.py`：菜单的胡桃木边框、皮面和铜牌。
-- `Tools/surfaces.py`：木纹、划痕、皮革、台呢、使用痕迹、墙布和挂画，全部由程序生成。
+- `Tools/surfaces.py`：木纹、划痕、皮革、台呢、使用痕迹、墙布和挂画，全部由程序生成。其中 `ash` 是球杆专用的白蜡木：年轮按杆身的锥度切出来，箭头纹自然指向杆头。
+- 球杆的外形在 `Game/Stage.cs` 的 `BuildCue`，材质在 `Game/Cue.gdshader`。`BAIZE_PROBE=cue` 会从固定角度拍一组近景，方便比较改动。
 - `Tools/Sound`：音源、授权与生成脚本。录音来自 Freesound，均为 CC0，详见 [SOURCES.md](Tools/Sound/SOURCES.md)。
 - `QA`：测试记录。`Preview`：游戏实机截图。
 

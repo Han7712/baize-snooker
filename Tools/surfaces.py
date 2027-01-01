@@ -132,5 +132,27 @@ def prints():
         ball(*pts[1],'r');ball(*pts[0],'w')
         ry,rx=divmod(i,3);sheet[ry*h:(ry+1)*h,rx*w:(rx+1)*w]=im
     png('Prints',sheet)
-jobs=dict(wood=wood,wear=wear,leather=leather,felt=felt,bed=bed,damask=damask,prints=prints)
+def ash():
+    """The cue's own piece of ash, unwrapped: around it in u (0 = underneath), 1.10 m from the tip in v.
+    Growth rings are flat sheets through the blank, so the taper itself cuts them into arrows that
+    point at the tip on top and leaves straight lines down the sides. Radii match Stage.BuildCue."""
+    H,W=8192,512;r=np.random.default_rng(71);mm=1100/H
+    def g(sv,su):
+        a=blur(r.standard_normal((H,W)).astype(np.float32),(sv,su),mode='wrap');return a/a.std()
+    v,u=np.mgrid[0:H,0:W].astype(np.float32);z=(v+.5)*mm;phi=(u+.5)/W*2*np.pi
+    rad=4.9+(z-14.5)/(1020-14.5)*(11.7-4.9)
+    wander=g(900,400)*.55+g(260,60)*.10+g(70,12)*.022
+    s=-np.cos(phi)*rad+.16*np.sin(phi)*rad+z*.0066+wander+20+g(26,1.6)*.035
+    width=r.uniform(1.25,2.35,40);edge=np.r_[0,np.cumsum(width)];k=np.searchsorted(edge,s.ravel(),'right').reshape(s.shape)-1
+    f=(s-edge[k])/width[k];heavy=r.uniform(.65,1.,41)[k]
+    # Early wood opens abruptly with a belt of large vessels and closes gradually into dense late wood.
+    early=np.clip(f/.07,0,1)*np.exp(-np.maximum(f-.07,0)*3.4)*heavy
+    late=np.clip((f-.55)/.45,0,1)**2*heavy
+    vessel=np.clip((g(15,.62)-(2.7-2.3*early))*1.4,0,1)*.7+np.clip((g(34,.85)-(3.2-2.5*early))*1.5,0,1)
+    vessel=np.clip(blur(vessel,(1.2,.35),mode='wrap'),0,1)
+    fibre=g(190,.8)*.5+g(55,.55)*.35+g(18,.5)*.18
+    tone=.70-.36*early-.13*late+.045*fibre+.055*g(1100,60)+.02*g(120,40)
+    height=-1.25*vessel+.10*fibre-.16*early
+    png('Ash',pack(height,.95,tone,vessel))
+jobs=dict(ash=ash,wood=wood,wear=wear,leather=leather,felt=felt,bed=bed,damask=damask,prints=prints)
 for j in (sys.argv[1:] or jobs):jobs[j]()

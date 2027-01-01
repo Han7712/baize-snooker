@@ -41,7 +41,7 @@ public partial class Main
             if (--sweepLeft == 0) Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = MouseButton.Left, Pressed = false, Position = new Vector2(600, 260), GlobalPosition = new Vector2(600, 260) });
         }
         ulong now = Time.GetTicksUsec(); if (ticks > 60) times.Add((now - lastStamp) / 1000.0); lastStamp = now;
-        script ??= OS.GetEnvironment("BAIZE_PROBE") switch { "table" => LookTable(), "shot" => LookShot(), "panels" => LookPanels(), "play" => PlayThrough(), "flow" => Flow(), "pan" => PanScale(), "pack" => LookPack(), "pad" => Pad(), "bench" or "native" => Bench(), "cost" => Cost(), "audio" => Hear(), "camera" => Glide(), "soak" => Soak(), "steady" => Steady(), "room" => LookRoom(), "aa" => CompareAA(), _ => LookTable() };
+        script ??= OS.GetEnvironment("BAIZE_PROBE") switch { "table" => LookTable(), "shot" => LookShot(), "panels" => LookPanels(), "play" => PlayThrough(), "flow" => Flow(), "pan" => PanScale(), "pack" => LookPack(), "pad" => Pad(), "bench" or "native" => Bench(), "cost" => Cost(), "audio" => Hear(), "camera" => Glide(), "soak" => Soak(), "steady" => Steady(), "room" => LookRoom(), "cue" => LookCue(), "aa" => CompareAA(), _ => LookTable() };
         if ((waitFor -= dt) > 0) return;
         if (script.MoveNext()) { waitFor = script.Current; return; }
         script = Done();
@@ -116,6 +116,27 @@ panel = "menu"; for (int i = 0; i < 4; i++) { hud.Tab = i; yield return .6f; Sna
             ("r_leg", new(1.9f, -.25f, 2.6f), new(.7f, -.45f, 1.3f), 40), ("r_bed", new(.1f, .12f, .55f), new(0f, .0f, -.2f), 34) };
         foreach (var (id, eye, at, fov) in shots) { fixedView = LookFrom(eye, at, fov); rig.Goal = fixedView.Value; rig.Snap(); yield return .35f; Snap(id); }
         fixedView = null;
+    }
+
+    /// The cue from where the player sees it, then close up, lying along the table and across it.
+    IEnumerator<float> LookCue()
+    {
+        StartMode(Mode.Frame); bare = true; sim.Find(1).X = .34; sim.Find(1).Y = .30; sim.Cue.X = -.12; sim.Cue.Y = -.55;
+        foreach (var (way, turn) in new[] { ("a", .18f), ("b", 1.45f) })
+        {
+            angle = turn; lean = .05f; fixedView = null; SetView(); rig.Snap(); yield return .9f; Snap($"cue_{way}_down");
+            lean = .55f; SetView(); rig.Snap(); yield return .3f; Snap($"cue_{way}_stand");
+            var w = P(sim.Cue); var f = Dir; var r = RightDir; var up = Vector3.Up;
+            (string id, Vector3 eye, Vector3 at, float fov)[] shots = {
+                ("tip", w - f * .16f + r * .10f + up * .07f, w - f * .075f, 24), ("crown", w - f * .020f + r * .11f + up * .035f, w - f * .078f, 16), ("foot", w - f * 1.85f + r * .16f + up * .22f, w - f * 1.50f + up * .07f, 20), ("shaft", w - f * .52f + r * .05f + up * .20f, w - f * .30f, 26),
+                ("side", w - f * .45f + r * .62f + up * .22f, w - f * .45f, 34), ("butt", w - f * 1.75f + r * .30f + up * .40f, w - f * 1.15f + up * .03f, 34),
+                ("whole", w - f * .75f + r * 1.5f + up * .75f, w - f * .70f, 46) };
+            foreach (var (id, eye, at, fov) in shots) { fixedView = LookFrom(eye, at, fov); rig.Goal = fixedView.Value; rig.Snap(); yield return .35f; Snap($"cue_{way}_{id}"); }
+        }
+        // Turning slowly: the grain must hold still on the wood from one frame to the next.
+        fixedView = null; lean = .05f; angle = .18f; SetView(); rig.Snap(); yield return .6f;
+        for (int i = 0; i < 12; i++) { angle += .004f; SetView(); rig.Snap(); if (i > 8) Snap($"cue_turn{i - 9}"); yield return .001f; }
+        bare = false;
     }
 
     /// Normal play settings at full window size: does the adaptive resolution settle at 60?

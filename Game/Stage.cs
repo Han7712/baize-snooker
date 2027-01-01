@@ -35,7 +35,6 @@ public partial class Main
 
     void BuildStage()
     {
-        var timber = GD.Load<Texture2D>("res://Timber.png");
         var maps = new (string uniform, Texture2D map)[] { ("wool", GD.Load<Texture2D>("res://Wool.png")) }
             .Concat(new[] { "Wood", "Wear", "Leather", "Felt", "Bed", "Damask", "Prints" }.Select(k => (k.ToLower(), GD.Load<Texture2D>($"res://Surface/{k}.png")))).ToArray();
 
@@ -92,24 +91,49 @@ public partial class Main
             orbs[i] = new MeshInstance3D { Layers = 2, Mesh = sphere, MaterialOverride = skins[i], CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
             AddChild(orbs[i]);
         }
-        BuildCue(timber);
+        BuildCue();
     }
 
-    void BuildCue(Texture2D timber)
+    ShaderMaterial cueSkin;
+
+    /// One lathe-turned mesh. Each run of the profile is smooth; a new run starts a crisp edge.
+    /// The ash radii are repeated in Tools/surfaces.py, where the taper shapes the grain.
+    void BuildCue()
     {
-        cue = new Node3D(); AddChild(cue);
-        void Shaft(float a, float b, float r1, float r2, int kind)
+        cueSkin = Mat("Cue");
+        foreach (var (uniform, map) in new[] { ("ash", "Ash"), ("wood", "Wood"), ("wear", "Wear") }) cueSkin.SetShaderParameter(uniform, GD.Load<Texture2D>($"res://Surface/{map}.png"));
+        const int around = 64;
+        var tool = new SurfaceTool(); tool.Begin(Mesh.PrimitiveType.Triangles);
+        int count = 0;
+        void Turn(params (float Z, float R)[] run)
         {
-            var mat = Mat("Cue"); mat.SetShaderParameter("timber", timber); mat.SetShaderParameter("kind", kind); mat.SetShaderParameter("from", a);
-            cue.AddChild(new MeshInstance3D { Layers = 2, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Mesh = new CylinderMesh { TopRadius = r2, BottomRadius = r1, Height = b - a, RadialSegments = 48, Rings = 1, Material = mat }, Position = new Vector3(0, 0, (a + b) * .5f), Rotation = new Vector3(Mathf.Pi * .5f, 0, 0) });
+            for (int i = 0; i < run.Length; i++)
+            {
+                var (z0, r0) = run[Max(0, i - 1)]; var (z1, r1) = run[Min(run.Length - 1, i + 1)];
+                var slope = new V2(z1 - z0, r0 - r1).Normalized();
+                for (int k = 0; k <= around; k++)
+                {
+                    float a = Mathf.Tau * k / around; var side = new Vector3(Mathf.Sin(a), -Mathf.Cos(a), 0);
+                    tool.SetNormal(side * slope.X + Vector3.Back * slope.Y); tool.SetUV(new V2((float)k / around, run[i].Z));
+                    tool.AddVertex(side * run[i].R + Vector3.Back * run[i].Z);
+                }
+                if (i == 0) continue;
+                int b = count + i * (around + 1), t = b - around - 1;
+                for (int k = 0; k < around; k++) { foreach (int x in new[] { t + k, b + k, t + k + 1, t + k + 1, b + k, b + k + 1 }) tool.AddIndex(x); }
+            }
+            count += run.Length * (around + 1);
         }
-        for (int k = 0; k < 8; k++) Shaft(.0016f * k / 8, .0016f * (k + 1) / 8, .0047f * Mathf.Sqrt(k / 8f), .0047f * Mathf.Sqrt((k + 1) / 8f), 2);
-        Shaft(.0016f, .0048f, .0047f, .00475f, 2);
-        Shaft(.0048f, .0135f, .00475f, .0049f, 1);
-        Shaft(.0135f, 1.02f, .0049f, .0117f, 0);
-        Shaft(1.02f, 1.024f, .0118f, .0118f, 1);
-        Shaft(1.024f, 1.43f, .0118f, .0146f, 3);
-        Shaft(1.43f, 1.46f, .0146f, .0140f, 4);
+        const float mm = .001f;
+        // Domed tip, pressed slightly wider than the ferrule by use.
+        Turn(Enumerable.Range(0, 13).Select(i => i / 12f).Select(t => (1.7f * mm * (1 - Mathf.Sqrt(1 - .96f * t * t)) / .8f, 4.62f * mm * t)).Concat(new[] { (1.95f * mm, 4.80f * mm), (2.7f * mm, 4.86f * mm), (3.8f * mm, 4.80f * mm), (4.8f * mm, 4.70f * mm) }).ToArray());
+        Turn((4.8f * mm, 4.62f * mm), (4.95f * mm, 4.76f * mm), (5.3f * mm, 4.80f * mm), (14.0f * mm, 4.88f * mm), (14.5f * mm, 4.86f * mm));
+        float Ash(float z) => Mathf.Lerp(4.9f, 11.7f, (z - .0145f) / 1.0055f) * mm;
+        Turn(Enumerable.Range(0, 23).Select(i => Mathf.Lerp(.0145f, 1.106f, i / 22f)).Select(z => (z, Ash(z))).ToArray());
+        Turn((1.106f, Ash(1.106f) + .05f * mm), (1.113f, Ash(1.113f) + .05f * mm));
+        Turn(Enumerable.Range(0, 9).Select(i => Mathf.Lerp(1.113f, 1.443f, i / 8f)).Select(z => (z, Mathf.Lerp(Ash(1.113f), 14.6f * mm, Mathf.SmoothStep(0, 1, (z - 1.113f) / .33f)))).ToArray());
+        Turn((1.443f, 14.4f * mm), (1.4535f, 14.2f * mm), (1.4575f, 13.2f * mm), (1.4595f, 11.0f * mm), (1.460f, 8f * mm), (1.460f, 0));
+        cue = new MeshInstance3D { Layers = 2, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Mesh = tool.Commit(), MaterialOverride = cueSkin };
+        AddChild(cue);
     }
 
     void ShowBalls(bool shuffle)
@@ -304,6 +328,7 @@ public partial class Main
         PlaceCue(dt);
         foreach (var m in tableSkins) { m.SetShaderParameter("centres", ballData); m.SetShaderParameter("cue_a", cueA); m.SetShaderParameter("cue_b", cueB); }
         foreach (var b in sim.Balls) if (!b.Potted) skins[b.Id].SetShaderParameter("centres", ballData);
+        if (cue.Visible) cueSkin.SetShaderParameter("centres", ballData);
 
         var head = state is State.Aim or State.Stroke or State.Rolling ? P(sim.Cue) : Vector3.Zero;
         if (state == State.Rolling) head = anchor;
